@@ -9,53 +9,237 @@ import streamlit as st
 
 st.set_page_config(page_title="Orbit - Data career intelligence", page_icon="🪐", layout="wide")
 
-VI, CY, PK, GD = "#8B7BFF", "#22D3EE", "#FF5FA2", "#FFC857"
-SCALE = [[0, "#3A2A9E"], [.4, VI], [.75, CY], [1, GD]]
+VI, CY, PK, GD = "#477A5B", "#4D9A91", "#C87555", "#D7A94B"
+SCALE = [[0, "#E8EFE7"], [.4, "#8FB79A"], [.75, CY], [1, GD]]
 EXP = ["Entry-level", "Mid-level", "Senior", "Executive"]
 SIZE = {"S": "Small", "M": "Medium", "L": "Large"}
 K = lambda v: f"${v / 1000:,.0f}K"
 
 st.markdown("""<style>
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap');
-@property --n{syntax:'<integer>';initial-value:0;inherits:false}
-html,body,.stApp{font-family:Manrope,system-ui,sans-serif;color:#E8E6FF}
-.stApp{background:radial-gradient(55rem 38rem at 8% -8%,#2d1b7acc,transparent),radial-gradient(50rem 36rem at 100% 0,#0b6a86aa,transparent),radial-gradient(46rem 36rem at 55% 115%,#7a1f5a99,transparent),#070617}
-.stApp::before{content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;filter:blur(110px);opacity:.55;
-background:conic-gradient(from 0deg,#6a4dff40,#22d3ee26,#ff5fa240,#6a4dff40);animation:spin 60s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-[data-testid="stHeader"]{background:transparent}
-.block-container{position:relative;z-index:1;padding-top:2rem;max-width:1500px}
-[data-testid="stSidebar"]{background:linear-gradient(180deg,#ffffff0d,#ffffff04);backdrop-filter:blur(22px);border-right:1px solid #ffffff1c}
-.glass{background:linear-gradient(135deg,#ffffff16,#ffffff06);border:1px solid #ffffff24;border-radius:22px;
-backdrop-filter:blur(18px);box-shadow:0 24px 60px #0007,inset 0 1px 0 #ffffff30}
-.hero{padding:2rem 2.2rem;margin-bottom:1.2rem;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#fff7,#8b7bff 25%,#22d3ee55 55%,transparent 70%);filter:blur(2px);animation:float 9s ease-in-out infinite}
-@keyframes float{50%{transform:translate(-18px,16px) scale(1.06)}}
-.hero h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:2.6rem;margin:0;letter-spacing:-.02em;
-background:linear-gradient(90deg,#fff,#c9c2ff 40%,#7ee8fa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin:.4rem 0 0;color:#b9b4e6;max-width:46rem;font-size:1.02rem}
-.kpi{padding:1.1rem 1.2rem;transform:perspective(900px) rotateX(0) rotateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.kpi:hover{transform:perspective(900px) rotateX(7deg) rotateY(-9deg) translateY(-4px)}
-.kpi .lbl{color:#a9a3dd;font-size:.82rem;font-weight:600}
-.kpi .val{font-family:Unbounded,sans-serif;font-size:1.85rem;font-weight:700;margin:.25rem 0}
-.kpi .note{color:#8f89c9;font-size:.78rem}
-.num{counter-reset:n var(--n);animation:cnt 1.5s cubic-bezier(.2,.7,.2,1) forwards}
-.num::after{content:counter(n)}
-@keyframes cnt{from{--n:0}to{--n:var(--t)}}
-.sig{padding:1rem 1.2rem;border-left:3px solid #8b7bff;height:100%}
-.sig b{color:#fff}.sig span{color:#bdb8ee;font-size:.92rem}
-.chip{display:inline-block;padding:.25rem .8rem;margin:.15rem .25rem .15rem 0;border-radius:99px;font-size:.82rem;font-weight:600;
-background:linear-gradient(90deg,#8b7bff55,#22d3ee44);border:1px solid #ffffff33}
-.stTabs [data-baseweb="tab-list"]{gap:.4rem;background:#ffffff0a;padding:.35rem;border-radius:16px;border:1px solid #ffffff1a;overflow-x:auto}
-.stTabs [data-baseweb="tab"]{border-radius:12px;padding:.45rem 1rem;color:#b9b4e6;font-weight:600}
-.stTabs [aria-selected="true"]{background:linear-gradient(90deg,#8b7bff,#22d3ee);color:#08061c!important}
-.stTabs [data-baseweb="tab-highlight"],.stTabs [data-baseweb="tab-border"]{display:none}
-h2,h3{font-family:Unbounded,sans-serif!important;letter-spacing:-.01em}
-.stButton>button,.stDownloadButton>button{border-radius:12px;border:1px solid #ffffff33;background:linear-gradient(90deg,#8b7bff,#22d3ee);color:#08061c;font-weight:700}
-[data-testid="stPlotlyChart"]{border-radius:20px;background:#ffffff08;border:1px solid #ffffff17;padding:.4rem}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.num::after{content:counter(n)}}
-@media (max-width:760px){.hero h1{font-size:1.8rem}.hero::after{display:none}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --ink: #24352D;
+    --muted: #68786E;
+    --forest: #276749;
+    --forest-dark: #1F513A;
+    --sage: #DCE9DF;
+    --mint: #EAF2EA;
+    --cream: #F7F6F0;
+    --paper: #FFFFFF;
+    --terracotta: #C87555;
+    --gold: #D7A94B;
+    --line: #E2E8DF;
+    --shadow: 0 12px 34px rgba(39, 67, 49, .08);
+}
+
+html, body, [class*="css"], .stApp {
+    font-family: 'DM Sans', 'Arial', sans-serif;
+    color: var(--ink);
+}
+.stApp {
+    background:
+        radial-gradient(ellipse at 5% 0%, rgba(220,233,223,.78), transparent 34%),
+        radial-gradient(ellipse at 100% 12%, rgba(244,228,211,.58), transparent 30%),
+        var(--cream);
+}
+[data-testid="stHeader"] { background: rgba(247,246,240,.82); }
+[data-testid="stToolbar"] { right: 1rem; }
+.block-container {
+    max-width: 1500px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    animation: page-enter .65s ease both;
+}
+@keyframes page-enter {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #F0F4ED 0%, #E7EFE7 100%);
+    border-right: 1px solid var(--line);
+}
+[data-testid="stSidebar"] > div:first-child { padding-top: 1.4rem; }
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 { color: var(--forest-dark); }
+
+.glass {
+    background: rgba(255,255,255,.84);
+    border: 1px solid rgba(220,229,218,.95);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+.hero {
+    padding: 2.25rem 2.4rem;
+    margin-bottom: 1.35rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #FFFFFF 0%, #F0F6EF 58%, #E5F0E7 100%);
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -52px;
+    top: -95px;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #BBD6C0 32%, #DCE9DF 58%, transparent 72%);
+    opacity: .85;
+    animation: gentle-float 11s ease-in-out infinite;
+}
+@keyframes gentle-float {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(-12px,12px,0) scale(1.035); }
+}
+.hero h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Manrope', 'Arial', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -.055em;
+    line-height: 1.12;
+    margin: 0;
+    color: var(--forest-dark);
+}
+.hero p {
+    position: relative;
+    z-index: 1;
+    margin: .65rem 0 0;
+    color: #5D7063;
+    max-width: 48rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+}
+.kpi {
+    padding: 1.15rem 1.2rem;
+    min-height: 126px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.kpi:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 17px 38px rgba(39,67,49,.13);
+    border-color: #C4D8C8;
+}
+.kpi .lbl { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.kpi .val {
+    font-family: 'Manrope', 'Arial', sans-serif;
+    color: var(--forest-dark);
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    margin: .32rem 0 .18rem;
+}
+.kpi .note { color: #829087; font-size: .78rem; }
+.num { counter-reset: n var(--n); animation: count-up 1.25s ease-out forwards; }
+.num::after { content: counter(n); }
+@keyframes count-up { from { --n: 0; } to { --n: var(--t); } }
+
+.sig {
+    padding: 1.1rem 1.2rem;
+    border-left: 4px solid var(--forest);
+    min-height: 92px;
+    height: 100%;
+    background: rgba(255,255,255,.82);
+    border-radius: 0 15px 15px 0;
+    box-shadow: 0 8px 24px rgba(39,67,49,.055);
+}
+.sig b { color: var(--forest-dark); }
+.sig span { color: #66766B; font-size: .92rem; line-height: 1.5; }
+
+.chip {
+    display: inline-block;
+    padding: .32rem .85rem;
+    margin: .2rem .28rem .2rem 0;
+    border-radius: 99px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #285B40;
+    background: #E5F0E6;
+    border: 1px solid #CFE0D1;
+}
+.stTabs [data-baseweb="tab-list"] {
+    gap: .35rem;
+    background: #EAEFE8;
+    padding: .38rem;
+    border-radius: 15px;
+    border: 1px solid #DDE6DB;
+    overflow-x: auto;
+}
+.stTabs [data-baseweb="tab"] {
+    border-radius: 11px;
+    padding: .55rem 1rem;
+    color: #65766A;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease;
+}
+.stTabs [aria-selected="true"] {
+    background: var(--forest);
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(39,103,73,.18);
+}
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] { display: none; }
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', 'DM Sans', 'Arial', sans-serif !important;
+    color: var(--ink);
+    letter-spacing: -.035em;
+}
+h2, h3 { font-weight: 800 !important; }
+p, label, [data-testid="stCaptionContainer"] { color: var(--muted); }
+
+.stButton > button, .stDownloadButton > button {
+    border-radius: 12px;
+    border: 1px solid var(--forest);
+    background: var(--forest);
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: .55rem 1rem;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    box-shadow: 0 5px 14px rgba(39,103,73,.13);
+}
+.stButton > button:hover, .stDownloadButton > button:hover {
+    background: var(--forest-dark);
+    border-color: var(--forest-dark);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(39,103,73,.2);
+}
+.stButton > button:focus, .stDownloadButton > button:focus {
+    box-shadow: 0 0 0 3px rgba(39,103,73,.2);
+}
+[data-testid="stPlotlyChart"] {
+    border-radius: 18px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid var(--line);
+    padding: .45rem;
+    box-shadow: 0 8px 24px rgba(39,67,49,.045);
+}
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div,
+[data-baseweb="textarea"] > div {
+    border-radius: 11px;
+    border-color: #D6E1D6;
+    background: #FFFFFF;
+}
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+hr { border-color: var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 760px) {
+    .block-container { padding-top: 1rem; }
+    .hero { padding: 1.5rem; }
+    .hero::after { width: 180px; height: 180px; right: -65px; top: -50px; }
+    .kpi { min-height: 110px; }
+}
 </style>""", unsafe_allow_html=True)
 
 
@@ -69,11 +253,14 @@ def load(src):
 
 
 def fx(fig, h=430, **kw):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=h,
-                      font=dict(family="Manrope, sans-serif", color="#cfcaf5"), margin=dict(l=10, r=10, t=40, b=10),
-                      legend=dict(bgcolor="rgba(0,0,0,0)"), **kw)
-    fig.update_xaxes(gridcolor="#ffffff12", zeroline=False)
-    fig.update_yaxes(gridcolor="#ffffff12", zeroline=False)
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=h,
+                      font=dict(family="DM Sans, Arial, sans-serif", color="#43564A"),
+                      margin=dict(l=10, r=10, t=48, b=12),
+                      legend=dict(bgcolor="rgba(255,255,255,0)", font=dict(color="#53665A")),
+                      title_font=dict(family="Manrope, DM Sans, Arial, sans-serif", color="#294B37"),
+                      **kw)
+    fig.update_xaxes(gridcolor="#E8EEE7", zeroline=False, linecolor="#DDE6DC", tickfont=dict(color="#68786E"))
+    fig.update_yaxes(gridcolor="#E8EEE7", zeroline=False, linecolor="#DDE6DC", tickfont=dict(color="#68786E"))
     return fig
 
 
@@ -201,7 +388,7 @@ with t[1]:
     else:
         st.markdown("### Role galaxy")
         st.caption("Each star is a job title. Drag to rotate. Right is higher pay, up is more remote, depth is hiring volume.")
-        ax = dict(backgroundcolor="rgba(0,0,0,0)", gridcolor="#ffffff1f", color="#bdb8ee")
+        ax = dict(backgroundcolor="rgba(255,255,255,0)", gridcolor="#DDE6DC", color="#68786E")
         fig = go.Figure(go.Scatter3d(
             x=g.med, y=g.rem * 100, z=g.n, mode="markers", text=g.job_title,
             marker=dict(size=np.clip(np.sqrt(g.n) * .9, 5, 26), color=g.med, colorscale=SCALE, opacity=.92, line=dict(width=0),
@@ -237,11 +424,11 @@ with t[2]:
         st.markdown("### Salary globe")
         st.caption("Median salary by company country (countries with 5+ records). Press Spin to rotate.")
         fig = go.Figure(go.Choropleth(locations=c.company_location, locationmode="country names", z=c["median"],
-                                      colorscale=SCALE, marker_line_color="#ffffff55", marker_line_width=.6,
+                                      colorscale=SCALE, marker_line_color="#FFFFFF", marker_line_width=.6,
                                       text=c["size"], hovertemplate="<b>%{location}</b><br>Median $%{z:,.0f}<br>%{text} records<extra></extra>",
                                       colorbar=dict(title="Median USD", thickness=12)))
-        fig.update_geos(projection_type="orthographic", showocean=True, oceancolor="#0b0a2a", showland=True,
-                        landcolor="#1a1747", showcountries=True, countrycolor="#ffffff22", showframe=False,
+        fig.update_geos(projection_type="orthographic", showocean=True, oceancolor="#E5EFEA", showland=True,
+                        landcolor="#B8CDBB", showcountries=True, countrycolor="#FFFFFF", showframe=False,
                         bgcolor="rgba(0,0,0,0)", projection_rotation=dict(lon=-40, lat=15))
         fig.frames = [go.Frame(layout=dict(geo=dict(projection=dict(rotation=dict(lon=l, lat=15))))) for l in range(-180, 180, 6)]
         fig.update_layout(updatemenus=[dict(type="buttons", showactive=False, x=.02, y=.06, buttons=[
